@@ -578,7 +578,15 @@ def register_student_agent(
                 "teacher_raw": msg.raw_data,
                 "generation_seconds": round(time.time() - started, 3),
             }
-            return msg.model_copy(update={"raw_data": raw})
+            update: dict[str, Any] = {"raw_data": raw}
+            # The teacher's hidden reasoning counts toward max_tokens, so it can return
+            # neither text nor a call. tau2 rejects that message, and at temperature 0
+            # every retry gets the same one (2026-11-23: tasks 98 and 111 at 0.95 stopped
+            # Stage D). Handled like the student's empty output: the harness reply, flagged.
+            if not (msg.has_content() or msg.is_tool_call()):
+                raw["teacher_empty"] = True
+                update.update(content=EMPTY_REPLY, tool_calls=None)
+            return msg.model_copy(update=update)
 
     def factory(tools, domain_policy, **kwargs):
         check_tau2_matches_snapshot(tools, domain_policy, system_text, native)

@@ -12,7 +12,7 @@ ENV := set -a; [ -f .env ] && . ./.env; set +a;
 SCRIPTS := eval_forced router_node taxonomy
 CONFIG ?= configs/qwen05b.yaml
 
-.PHONY: help setup check lint typecheck test smoke preflight prompt-hash phoenix tracking harvest harvest-plan baseline pull pull-free eval mlx-calibrate free-mlx stage-d-mlx pairs-export pairs-generate pairs forced-mlx score-forced confidence-mlx compare-grpo score-f train-dpo train-grpo serve-bench eval-headline models-list models-pull models-push models-clean clean
+.PHONY: help setup check lint typecheck test smoke preflight prompt-hash phoenix tracking harvest harvest-plan baseline pull pull-free eval mlx-calibrate free-mlx stage-d-mlx pairs-export pairs-generate pairs forced-mlx score-forced confidence-mlx compare-grpo score-f report-f train-dpo train-grpo serve-bench eval-headline models-list models-pull models-push models-clean clean
 
 help:
 	@echo "setup        create .venv and install local deps"
@@ -38,6 +38,7 @@ help:
 	@echo "confidence-mlx router confidence check (log-probs + escalation sweep): MODEL=qwen3b CATALOG=80"
 	@echo "compare-grpo G3-2: every GRPO forced file vs its SFT parent, paired CIs per rate and bucket (seconds)"
 	@echo "score-f      Stage F accuracy: score the pulled GPTQ and guided completions, F3 calibration (seconds)"
+	@echo "report-f     Stage F report: latency table, cost inputs, F3 calibration plot, GPTQ/guided deltas"
 	@echo "eval-headline Stage I on the Mac: configs/v3/headline.yaml cells (quota); ARGS=--plan shows progress"
 	@echo "models-list  merged MLX models on the drive (MODEL_STORE) and in models/mlx"
 	@echo "models-pull  copy one merge from the drive before a Mac run: ADAPTER=qwen15b-sft"
@@ -209,6 +210,14 @@ score-f:
 		--completions results/completions-qwen3b-sft-c80-logprobs.jsonl --results results/forced-qwen3b-sft-lp-c80.jsonl
 	$(PY) src/escalation_sim.py --config configs/qwen3b.yaml \
 		--completions results/completions-qwen3b-sft-guided-c80.jsonl --results results/forced-qwen3b-sft-guided-c80.jsonl
+
+# Stage F report (F-7, seconds): latency table, GPU-seconds per request for the cost
+# model, F3 reliability plot; then the GPTQ and guided accuracy deltas (paired bootstrap).
+report-f:
+	$(PY) src/serving_report.py --calibration
+	@for c in 16 40 80; do for m in qwen05b qwen15b qwen3b; do \
+		$(PY) src/compare.py --catalog $$c --base $$m-sft --new $$m-sft-gptq --markdown || exit 1; done; \
+		$(PY) src/compare.py --catalog $$c --base qwen3b-sft --new qwen3b-sft-guided --markdown || exit 1; done
 
 # Router confidence check on the Mac (no quota): forced eval with log-probs,
 # then the offline escalation sweep (AUROC: does low confidence find the wrong

@@ -504,3 +504,35 @@ def test_a_low_confidence_turn_goes_to_the_teacher_with_the_catalogs_tools(monke
     high, state = agent.generate_next_message(UserMessage(role="user", content="Thanks"), state)
     assert high.content == "I am sure." and not high.raw_data["escalated"]
     assert high.raw_data["route_reason"] == "confident" and high.raw_data["parse_error"] is None
+
+
+def test_an_empty_teacher_turn_becomes_the_empty_reply(monkeypatch):
+    """A teacher that spends max_tokens on hidden reasoning returns no text and no
+    call; tau2 would reject that message, so the harness reply stands in, flagged."""
+    pytest.importorskip("tau2")
+    import tau2.utils.llm_utils as llm_utils
+    from tau2.data_model.message import AssistantMessage, UserMessage
+    from tau2.orchestrator.orchestrator import DEFAULT_FIRST_AGENT_MESSAGE
+    from tau2.registry import registry
+
+    from src.catalogs import load_catalog, load_system_prompt
+    from src.config import load_config
+    from src.eval_free import Escalation, register_student_agent
+
+    def empty_generate(model, messages, tools=None, **kwargs):
+        return AssistantMessage(role="assistant", content=None, raw_data={"is_final_chunk": True})
+
+    monkeypatch.setattr(llm_utils, "generate", empty_generate)
+    cfg = load_config("configs/qwen05b.yaml")
+    system, native, catalog = load_system_prompt(cfg), load_catalog(cfg, 16), load_catalog(cfg, 80)
+    esc = Escalation(0.95, "openrouter/teacher", {"temperature": 0.0})
+    name = register_student_agent(80, catalog, native, system, Scoring([("Hm.", 0.3)]), esc)
+    env = registry.get_env_constructor("retail")()
+    agent = registry.get_agent_factory(name)(tools=env.get_tools(), domain_policy=env.get_policy())
+    state = agent.get_init_state(message_history=[DEFAULT_FIRST_AGENT_MESSAGE])
+
+    msg, _ = agent.generate_next_message(UserMessage(role="user", content="Hi"), state)
+    msg.validate()  # what tau2's orchestrator calls next; it raised before the fix
+    assert msg.content == EMPTY_REPLY and not msg.tool_calls
+    assert msg.raw_data["teacher_empty"] and msg.raw_data["escalated"]
+    assert msg.raw_data["teacher_raw"] == {"is_final_chunk": True}

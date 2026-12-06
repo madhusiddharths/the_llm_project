@@ -1,0 +1,230 @@
+[
+  {
+    "label": "qwen3b-nemotron35-grpo",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 16,
+    "threshold": null,
+    "escalation_rate": 0.0,
+    "degenerate_episodes": 0,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.1267,
+      "ci95_low": 0.092,
+      "ci95_high": 0.1613,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.1,
+      "1": 0.1333,
+      "2": 0.1667,
+      "3": 0.1,
+      "4": 0.1333
+    },
+    "pass^1": 0.1267,
+    "pass^2": 0.0667,
+    "pass^3": 0.0367,
+    "pass^4": 0.0233,
+    "pass^5": 0.0167,
+    "tasks_solved_any_seed": 14,
+    "tasks_solved_every_seed": 1
+  },
+  {
+    "label": "qwen3b-nemotron35-grpo",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 80,
+    "threshold": null,
+    "escalation_rate": 0.0,
+    "degenerate_episodes": 0,
+    "complete": false,
+    "n_episodes": 98,
+    "successes": 1
+  },
+  {
+    "label": "qwen3b-nemotron35-sft",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 16,
+    "threshold": null,
+    "escalation_rate": 0.0,
+    "degenerate_episodes": 0,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.09,
+      "ci95_low": 0.0786,
+      "ci95_high": 0.1013,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.0833,
+      "1": 0.1,
+      "2": 0.0833,
+      "3": 0.1,
+      "4": 0.0833
+    },
+    "pass^1": 0.09,
+    "pass^2": 0.0317,
+    "pass^3": 0.0117,
+    "pass^4": 0.0033,
+    "pass^5": 0.0,
+    "tasks_solved_any_seed": 14,
+    "tasks_solved_every_seed": 0
+  },
+  {
+    "label": "qwen3b-nemotron35-sft",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 80,
+    "threshold": null,
+    "escalation_rate": 0.0,
+    "degenerate_episodes": 2,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.0167,
+      "ci95_low": -0.004,
+      "ci95_high": 0.0373,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.0,
+      "1": 0.0333,
+      "2": 0.0333,
+      "3": 0.0167,
+      "4": 0.0
+    },
+    "pass^1": 0.0167,
+    "pass^2": 0.0067,
+    "pass^3": 0.0017,
+    "pass^4": 0.0,
+    "pass^5": 0.0,
+    "tasks_solved_any_seed": 2,
+    "tasks_solved_every_seed": 0
+  },
+  {
+    "label": "qwen3b-nemotron35-sft",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 80,
+    "threshold": 0.5,
+    "escalation_rate": 0.1339,
+    "degenerate_episodes": 0,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.0967,
+      "ci95_low": 0.0392,
+      "ci95_high": 0.1541,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.1167,
+      "1": 0.0667,
+      "2": 0.0833,
+      "3": 0.05,
+      "4": 0.1667
+    },
+    "pass^1": 0.0967,
+    "pass^2": 0.0467,
+    "pass^3": 0.0267,
+    "pass^4": 0.0133,
+    "pass^5": 0.0,
+    "tasks_solved_any_seed": 13,
+    "tasks_solved_every_seed": 0
+  },
+  {
+    "label": "qwen3b-nemotron35-sft",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 80,
+    "threshold": 0.7,
+    "escalation_rate": 0.3848,
+    "degenerate_episodes": 0,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.27,
+      "ci95_low": 0.2252,
+      "ci95_high": 0.3148,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.3,
+      "1": 0.2833,
+      "2": 0.3,
+      "3": 0.25,
+      "4": 0.2167
+    },
+    "pass^1": 0.27,
+    "pass^2": 0.1567,
+    "pass^3": 0.1083,
+    "pass^4": 0.0833,
+    "pass^5": 0.0667,
+    "tasks_solved_any_seed": 31,
+    "tasks_solved_every_seed": 4
+  },
+  {
+    "label": "qwen3b-nemotron35-sft",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 80,
+    "threshold": 0.85,
+    "escalation_rate": 0.6692,
+    "degenerate_episodes": 0,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.44,
+      "ci95_low": 0.386,
+      "ci95_high": 0.494,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.45,
+      "1": 0.5,
+      "2": 0.45,
+      "3": 0.4167,
+      "4": 0.3833
+    },
+    "pass^1": 0.44,
+    "pass^2": 0.34,
+    "pass^3": 0.2817,
+    "pass^4": 0.2367,
+    "pass^5": 0.2,
+    "tasks_solved_any_seed": 38,
+    "tasks_solved_every_seed": 12
+  },
+  {
+    "label": "qwen3b-nemotron35-sft",
+    "simulator": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "catalog": 80,
+    "threshold": 0.95,
+    "escalation_rate": 0.8807,
+    "degenerate_episodes": 0,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.5433,
+      "ci95_low": 0.512,
+      "ci95_high": 0.5747,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.5333,
+      "1": 0.5333,
+      "2": 0.5833,
+      "3": 0.5167,
+      "4": 0.55
+    },
+    "pass^1": 0.5433,
+    "pass^2": 0.45,
+    "pass^3": 0.395,
+    "pass^4": 0.3533,
+    "pass^5": 0.3167,
+    "tasks_solved_any_seed": 43,
+    "tasks_solved_every_seed": 19
+  }
+]

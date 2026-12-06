@@ -1,0 +1,326 @@
+[
+  {
+    "label": "f6-qwen3b-sft-c16",
+    "name": "Prefix caching on (F6)",
+    "catalog": 16,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 11.76,
+        "p99_s": 71.5,
+        "tokens_per_s": 9.9
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 6.71,
+        "p99_s": 273.2,
+        "tokens_per_s": 21.267
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 6.99,
+        "p99_s": 334.2,
+        "tokens_per_s": 21.4
+      }
+    ]
+  },
+  {
+    "label": "f6-qwen3b-sft-c40",
+    "name": "Prefix caching on (F6)",
+    "catalog": 40,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 12.2,
+        "p99_s": 75.5,
+        "tokens_per_s": 9.267
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 7.94,
+        "p99_s": 329.9,
+        "tokens_per_s": 18.433
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 8.06,
+        "p99_s": 387.9,
+        "tokens_per_s": 20.333
+      }
+    ]
+  },
+  {
+    "label": "f6-qwen3b-sft-c80",
+    "name": "Prefix caching on (F6)",
+    "catalog": 80,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 17.54,
+        "p99_s": 79.7,
+        "tokens_per_s": 8.667
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 10.75,
+        "p99_s": 441.0,
+        "tokens_per_s": 13.8
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 11.11,
+        "p99_s": 535.7,
+        "tokens_per_s": 14.433
+      }
+    ]
+  },
+  {
+    "label": "f5-qwen3b-sft-noprefix-c16",
+    "name": "Prefix caching off (F5)",
+    "catalog": 16,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 17.86,
+        "p99_s": 76.2,
+        "tokens_per_s": 6.467
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 12.66,
+        "p99_s": 507.0,
+        "tokens_per_s": 11.5
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 13.33,
+        "p99_s": 630.3,
+        "tokens_per_s": 11.433
+      }
+    ]
+  },
+  {
+    "label": "f5-qwen3b-sft-noprefix-c40",
+    "name": "Prefix caching off (F5)",
+    "catalog": 40,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 23.26,
+        "p99_s": 88.5,
+        "tokens_per_s": 4.967
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 18.18,
+        "p99_s": 790.0,
+        "tokens_per_s": 7.767
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 19.61,
+        "p99_s": 915.0,
+        "tokens_per_s": 8.5
+      }
+    ]
+  },
+  {
+    "label": "f5-qwen3b-sft-noprefix-c80",
+    "name": "Prefix caching off (F5)",
+    "catalog": 80,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 43.48,
+        "p99_s": 104.4,
+        "tokens_per_s": 3.633
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 35.71,
+        "p99_s": 1442.0,
+        "tokens_per_s": 4.067
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 40.0,
+        "p99_s": 1229.6,
+        "tokens_per_s": 4.133
+      }
+    ]
+  },
+  {
+    "label": "f2-qwen3b-3lora-single-c16",
+    "name": "3 adapters loaded, one used (F2)",
+    "catalog": 16,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 11.76,
+        "p99_s": 71.6,
+        "tokens_per_s": 10.133
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 6.71,
+        "p99_s": 268.7,
+        "tokens_per_s": 21.733
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 6.85,
+        "p99_s": 325.2,
+        "tokens_per_s": 21.2
+      }
+    ]
+  },
+  {
+    "label": "f2-qwen3b-3lora-mix-c16",
+    "name": "3 adapters, round-robin (F2)",
+    "catalog": 16,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 11.76,
+        "p99_s": 54.1,
+        "tokens_per_s": 8.967
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 7.94,
+        "p99_s": 307.0,
+        "tokens_per_s": 16.3
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 8.7,
+        "p99_s": 423.0,
+        "tokens_per_s": 17.933
+      }
+    ]
+  },
+  {
+    "label": "f3-qwen3b-sft-guided-c16",
+    "name": "Guided (F3)",
+    "catalog": 16,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 11.11,
+        "p99_s": 70.1,
+        "tokens_per_s": 10.3
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 6.49,
+        "p99_s": 263.5,
+        "tokens_per_s": 22.667
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 6.54,
+        "p99_s": 310.9,
+        "tokens_per_s": 23.233
+      }
+    ]
+  },
+  {
+    "label": "f3-qwen3b-sft-guided-c80",
+    "name": "Guided (F3)",
+    "catalog": 80,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 17.54,
+        "p99_s": 77.2,
+        "tokens_per_s": 8.8
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 10.53,
+        "p99_s": 428.5,
+        "tokens_per_s": 13.833
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 10.87,
+        "p99_s": 525.4,
+        "tokens_per_s": 14.733
+      }
+    ]
+  },
+  {
+    "label": "f4-qwen3b-sft-gptq-c16",
+    "name": "GPTQ, merged (F4)",
+    "catalog": 16,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 4.33,
+        "p99_s": 21.2,
+        "tokens_per_s": 23.067
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 3.16,
+        "p99_s": 122.3,
+        "tokens_per_s": 32.367
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 3.97,
+        "p99_s": 192.4,
+        "tokens_per_s": 31.933
+      }
+    ]
+  },
+  {
+    "label": "f4-qwen15b-sft-c16",
+    "name": "1.5B + LoRA, fp16 (F4, memory-matched)",
+    "catalog": 16,
+    "gpu": "Tesla T4",
+    "vllm": "0.30.0",
+    "levels": [
+      {
+        "concurrency": 1,
+        "gpu_seconds_per_request": 7.04,
+        "p99_s": 37.7,
+        "tokens_per_s": 16.6
+      },
+      {
+        "concurrency": 8,
+        "gpu_seconds_per_request": 3.45,
+        "p99_s": 131.0,
+        "tokens_per_s": 43.833
+      },
+      {
+        "concurrency": 32,
+        "gpu_seconds_per_request": 3.65,
+        "p99_s": 178.6,
+        "tokens_per_s": 34.233
+      }
+    ]
+  }
+]

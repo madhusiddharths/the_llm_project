@@ -31,6 +31,7 @@ CORE = [
     "src.serving",
     "src.router_service",
     "src.load_test",
+    "src.serving_report",
     "src.mlx_engine",
     "src.engine_check",
     "src.registry",

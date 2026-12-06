@@ -1,0 +1,124 @@
+{
+  "unguided": {
+    "n_steps": 1412,
+    "ece": 0.1267,
+    "bins": [
+      {
+        "bin": 1,
+        "n": 2,
+        "confidence": 0.1758,
+        "right": 0.0
+      },
+      {
+        "bin": 2,
+        "n": 6,
+        "confidence": 0.2818,
+        "right": 0.1667
+      },
+      {
+        "bin": 3,
+        "n": 41,
+        "confidence": 0.3584,
+        "right": 0.1463
+      },
+      {
+        "bin": 4,
+        "n": 116,
+        "confidence": 0.4569,
+        "right": 0.1638
+      },
+      {
+        "bin": 5,
+        "n": 193,
+        "confidence": 0.5566,
+        "right": 0.2435
+      },
+      {
+        "bin": 6,
+        "n": 281,
+        "confidence": 0.6494,
+        "right": 0.5516
+      },
+      {
+        "bin": 7,
+        "n": 263,
+        "confidence": 0.7458,
+        "right": 0.6616
+      },
+      {
+        "bin": 8,
+        "n": 224,
+        "confidence": 0.8534,
+        "right": 0.7902
+      },
+      {
+        "bin": 9,
+        "n": 286,
+        "confidence": 0.9475,
+        "right": 0.9091
+      }
+    ],
+    "unmeasured_steps": 4
+  },
+  "guided": {
+    "n_steps": 1413,
+    "ece": 0.1444,
+    "bins": [
+      {
+        "bin": 1,
+        "n": 1,
+        "confidence": 0.1944,
+        "right": 0.0
+      },
+      {
+        "bin": 2,
+        "n": 4,
+        "confidence": 0.2696,
+        "right": 0.25
+      },
+      {
+        "bin": 3,
+        "n": 28,
+        "confidence": 0.3478,
+        "right": 0.1429
+      },
+      {
+        "bin": 4,
+        "n": 97,
+        "confidence": 0.4606,
+        "right": 0.1856
+      },
+      {
+        "bin": 5,
+        "n": 157,
+        "confidence": 0.5551,
+        "right": 0.2484
+      },
+      {
+        "bin": 6,
+        "n": 318,
+        "confidence": 0.6518,
+        "right": 0.4591
+      },
+      {
+        "bin": 7,
+        "n": 266,
+        "confidence": 0.7456,
+        "right": 0.6466
+      },
+      {
+        "bin": 8,
+        "n": 202,
+        "confidence": 0.8509,
+        "right": 0.7574
+      },
+      {
+        "bin": 9,
+        "n": 340,
+        "confidence": 0.958,
+        "right": 0.9088
+      }
+    ],
+    "unmeasured_steps": 3
+  }
+}

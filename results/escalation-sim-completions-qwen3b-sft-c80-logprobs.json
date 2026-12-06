@@ -1,0 +1,77 @@
+{
+  "completions": "results/completions-qwen3b-sft-c80-logprobs.jsonl",
+  "results": "results/forced-qwen3b-sft-lp-c80.jsonl",
+  "smoke": false,
+  "name_only": {
+    "n_steps": 1416,
+    "accuracy_before": 0.5925,
+    "auroc": 0.736361329347869,
+    "unmeasured_steps": 4,
+    "points": [
+      {
+        "threshold": 0.5,
+        "escalation_rate": 0.0318,
+        "accuracy_after": 0.6243,
+        "mistakes_caught": 0.078,
+        "wasted_escalations": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "escalation_rate": 0.2225,
+        "accuracy_after": 0.7634,
+        "mistakes_caught": 0.4194,
+        "wasted_escalations": 0.2317
+      },
+      {
+        "threshold": 0.85,
+        "escalation_rate": 0.3347,
+        "accuracy_after": 0.8234,
+        "mistakes_caught": 0.5667,
+        "wasted_escalations": 0.3101
+      },
+      {
+        "threshold": 0.95,
+        "escalation_rate": 0.4527,
+        "accuracy_after": 0.8701,
+        "mistakes_caught": 0.6811,
+        "wasted_escalations": 0.3869
+      }
+    ]
+  },
+  "step": {
+    "n_steps": 1416,
+    "accuracy_before": 0.5925,
+    "auroc": 0.8088079592800371,
+    "unmeasured_steps": 4,
+    "points": [
+      {
+        "threshold": 0.5,
+        "escalation_rate": 0.1194,
+        "accuracy_after": 0.6935,
+        "mistakes_caught": 0.2478,
+        "wasted_escalations": 0.1538
+      },
+      {
+        "threshold": 0.7,
+        "escalation_rate": 0.4541,
+        "accuracy_after": 0.8856,
+        "mistakes_caught": 0.7192,
+        "wasted_escalations": 0.3546
+      },
+      {
+        "threshold": 0.85,
+        "escalation_rate": 0.7126,
+        "accuracy_after": 0.9682,
+        "mistakes_caught": 0.922,
+        "wasted_escalations": 0.4727
+      },
+      {
+        "threshold": 0.95,
+        "escalation_rate": 0.9124,
+        "accuracy_after": 0.9936,
+        "mistakes_caught": 0.9844,
+        "wasted_escalations": 0.5604
+      }
+    ]
+  }
+}
