@@ -3,8 +3,6 @@
 Distilling frontier tool-calling into small local models, and measuring where
 end-to-end agent reliability breaks.
 
-> _Build in progress — Week 0 of 4. Ships Oct 11. Delete this line at ship._
-
 ---
 
 ## 1. Results
@@ -12,7 +10,8 @@ end-to-end agent reliability breaks.
 <!-- Cells fill in as runs land. Blank = not run yet. "cut" = deliberately not
      run, say so in §7. Never hand-edit a number that a run should produce. -->
 
-Harness: tau2-bench, retail domain. Teacher: TBD (see configs/base.yaml).
+Harness: tau2-bench, retail domain. Teacher: Nemotron 3 Ultra
+(`nvidia/nemotron-3-ultra-550b-a55b:free`, see configs/base.yaml).
 Students: Qwen2.5 + LoRA, one adapter per model size, each evaluated against all
 three catalogs.
 
@@ -27,22 +26,30 @@ happen; moving would have cost about a week plus a full re-harvest; and the
 teacher could have missed 50% there too. The consequence is that every student
 here is distilled from a teacher that fails about half its tasks.
 
-| Model | Catalog | Step agreement | Tool-name acc. | Task success | pass^5 | Cost / 100 tasks | p99 latency |
+| Model | Catalog | Step agreement | Tool-name acc. | Task success (95% CI) | pass^5 | Cost / 100 tasks | p99 latency |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Teacher (baseline) | 16 | — | — | | | | — |
-| Teacher (baseline) | 40 | — | — | | | | — |
-| Teacher (baseline) | 80 | — | — | | | | — |
-| Qwen2.5-0.5B zero-shot | 80 | | | | | | |
-| Qwen2.5-0.5B + LoRA | 16 | | | | | | |
-| Qwen2.5-0.5B + LoRA | 40 | | | | | | |
-| Qwen2.5-0.5B + LoRA | 80 | | | | | | |
-| Qwen2.5-1.5B zero-shot | 80 | | | | | | |
-| Qwen2.5-1.5B + LoRA | 16 | | | | | | |
-| Qwen2.5-1.5B + LoRA | 40 | | | | | | |
-| Qwen2.5-1.5B + LoRA | 80 | | | | | | |
-| Qwen2.5-3B + LoRA (Stage B) | 16 | | | | | | |
-| Qwen2.5-3B + LoRA (Stage B) | 40 | | | | | | |
-| Qwen2.5-3B + LoRA (Stage B) | 80 | | | | | | |
+| Teacher (baseline) | 16 | — | — | 48.0% (41.9 to 54.1) | 21.7% | — | — |
+| Teacher (baseline) | 40 | — | — | 55.3% (47.1 to 63.5) | 25.0% | — | — |
+| Teacher (baseline) | 80 | — | — | 54.7% (50.7 to 58.7) | 25.0% | — | — |
+| Qwen2.5-0.5B zero-shot | 80 | 10.5% | 12.9% | cut | cut | — | — |
+| Qwen2.5-0.5B + LoRA | 16 | 66.8% | 73.9% | 1.3% (−0.4 to 3.1) | 0.0% | — | — |
+| Qwen2.5-0.5B + LoRA | 40 | 28.6% | 32.5% | 3.7% (2.7 to 4.6) | 3.3% | — | — |
+| Qwen2.5-0.5B + LoRA | 80 | 32.7% | 37.2% | 3.0% (2.1 to 3.9) | 1.7% | — | — |
+| Qwen2.5-1.5B zero-shot | 80 | 7.7% | 8.8% | cut | cut | — | — |
+| Qwen2.5-1.5B + LoRA | 16 | 73.3% | 76.8% | 7.7% (5.8 to 9.5) | 1.7% | — | 37.7 s |
+| Qwen2.5-1.5B + LoRA | 40 | 54.4% | 57.0% | 3.0% (1.3 to 4.7) | 0.0% | — | — |
+| Qwen2.5-1.5B + LoRA | 80 | 38.1% | 41.3% | 2.7% (1.5 to 3.8) | 0.0% | — | — |
+| Qwen2.5-3B + LoRA (Stage B) | 16 | 78.5% | 81.4% | unfinished (263/300) | — | — | 71.5 s |
+| Qwen2.5-3B + LoRA (Stage B) | 40 | 75.8% | 79.0% | not run | — | — | 75.5 s |
+| Qwen2.5-3B + LoRA (Stage B) | 80 | 57.5% | 59.4% | 2.7% (0.3 to 5.0) | 0.0% | — | 79.7 s |
+
+All task-success numbers in this table are simulator epoch 1 (§7). The 3B c16 cell
+stopped at 263 of 300 episodes and the 3B c40 cell never started when that
+simulator lost its provider; epoch-2 numbers for 3B are in the Stage D and Stage I
+tables below. Zero-shot was cut from free-running: at 8–11% step agreement it ends
+episodes early (premature termination), so it would spend quota to measure ~0%.
+Cost is not in dollars (§7); p99 latency is one T4 at concurrency 1, fp16 with
+prefix caching (Stage F, below), measured only for these configs.
 
 Step agreement and tool-name accuracy are teacher-forced; task success and
 pass^5 are free-running over 5 seeds with 95% CIs. Definitions are fixed in the
@@ -53,8 +60,8 @@ numeric tolerance 0, key order ignored). Strict exact-match:
 
 | Model | Catalog | Step agreement (strict) |
 |---|---:|---:|
-| Qwen2.5-0.5B + LoRA | 80 | |
-| Qwen2.5-1.5B + LoRA | 80 | |
+| Qwen2.5-0.5B + LoRA | 80 | 32.7% |
+| Qwen2.5-1.5B + LoRA | 80 | 38.1% |
 
 ### Escalation sweep (Stage D)
 
@@ -77,6 +84,30 @@ in teacher calls, not dollars. "Teacher calls / episode" for the teacher-only ro
 the mean agent turns over its 317 recorded episodes (including re-runs). Success
 rises roughly in step with the share of turns handed to the teacher: there is no
 threshold where a small fraction of escalations buys most of the teacher's success.
+
+### Stage I: SFT vs GRPO, free-running (3B)
+
+The headline comparison: the 3B student trained with SFT, and the same adapter
+after GRPO with an execution-checked reward (Stage G). Simulator and judge:
+Nemotron 3.5 Super (epoch 2). 60 tasks x 5 seeds = 300 episodes per cell
+(`make eval-headline`). Step agreement and reply steps are teacher-forced.
+
+| Method | Catalog | Step agreement | Reply steps answered as replies | Task success (95% CI) | pass^5 | Tasks solved in any seed |
+|---|---:|---:|---:|---:|---:|---:|
+| SFT | 16 | 78.5% | 55.0% | 9.0% (7.9 to 10.1) | 0.0% | 14 / 60 |
+| GRPO | 16 | 79.9% | 78.9% | 12.7% (9.2 to 16.1) | 1.7% | 14 / 60 |
+| SFT | 80 | 57.5% | 62.8% | 1.7% (−0.4 to 3.7) | 0.0% | 2 / 60 |
+| GRPO | 80 | 55.9% | 77.5% | 1.0% (−0.1 to 2.1) | 0.0% | 1 / 60 |
+
+GRPO's gain at catalog 16 is +3.7 points, but paired by seed the 95% interval is
+−0.3 to +7.7, so five seeds do not separate it from zero. It solves the same
+number of distinct tasks as SFT (14), just more consistently. At catalog 80 both
+are near zero and GRPO does not help (−0.7, −3.0 to +1.7). GRPO's clear win is in
+forced eval, where it stops most needless tool calls on reply steps (+15 to +24
+points), and that is not enough to change free-running results: §3 shows a single
+early mistake sinks an episode, and at catalog 80 the dominant mistake is calling
+a look-alike tool, which GRPO does not fix (tool-name accuracy 59.4% -> 57.5%).
+DPO has no row: it was stopped before Stage I (next section).
 
 ### Preference tuning: why DPO was stopped (Stage E)
 
@@ -180,7 +211,19 @@ near-zero difference.
 
 <!-- Per-step agreement on x, end-to-end task success on y, one line per catalog
      size, diagonal reference line. The figure people will screenshot.
-     Regenerated by notebooks/plots.ipynb from results/*.jsonl — never hand-drawn. -->
+     Regenerated by `make figures` (src/figures.py) from the result summaries — never hand-drawn. -->
+
+![Divergence plot](results/divergence.png)
+
+Every student sits far below the diagonal: teacher-forced step agreement of 29–80%
+turns into 1–13% task success. Left, the SFT ladder (simulator epoch 1): the bigger
+catalog pulls step agreement down, but task success is already near the floor at
+every catalog, so the step-level gains from model size barely show up end to end
+(1.5B at catalog 16 is the only cell above 4%). Right, Stage I (epoch 2): GRPO
+moves the 3B student slightly up and right at catalog 16 and nowhere at catalog 80.
+The two panels use different simulators and are not compared with each other. DPO
+is missing because it never reached free-running (§1). Stars are the teacher, whose
+step agreement is 1 by definition.
 
 ## 3. Why the two numbers disagree
 
@@ -225,9 +268,32 @@ reward 0. The customer never spoke a second time.
      failure modes grow as the catalog grows. Buckets 1 and 4 have different
      fixes — constrained decoding vs more arg-focused training data. -->
 
+![Failure taxonomy](results/taxonomy.png)
+
+Each bar is the share of the 905 teacher-forced tool-call steps that went wrong,
+split into the five buckets (`src/taxonomy.py`, validated against 30 hand-checked
+labels). One bucket grows with the catalog: **calling a look-alike tool** (wrong
+tool, neighbour). At 3B it goes 8.6% -> 9.8% -> 25.3% of tool-call steps from
+catalog 16 to 40 to 80; at 1.5B 11.7% -> 28.0% -> 41.1%; at 0.5B it is already
+51% at catalog 40. The other buckets barely move with the catalog. Replying
+instead of calling (premature termination) stays at 9–15%, wrong arguments at
+2–7% (and shrink with model size), unrelated wrong tools under 5%, and invented
+tool names under 1%.
+
+That decides which fixes are worth having. Constrained decoding only removes
+bucket 1, which is already near zero; it took hallucinated names to 0% and left
+step agreement unchanged (Stage F, §1). More argument-focused training data would
+work on bucket 4, the smallest of the large ones. The failure that grows with the
+catalog is choosing between similar real tools, which needs either a model that
+reads tool descriptions better or a smaller catalog per request. Outside the five
+buckets, 37–55% of reply steps are answered with a tool call (over-calling);
+GRPO cuts that to about 22% (Stage I) without fixing the look-alike tools.
+
 ## 5. The escalation curve
 
 <!-- Cost vs task success, thresholds annotated. From the Stage D sweep. -->
+
+![Escalation curve](results/escalation.png)
 
 The numbers are in the Stage D table in §1. The step confidence is a good per-step
 signal (AUROC 0.811 at catalog 80: the steps it doubts really are the ones it gets

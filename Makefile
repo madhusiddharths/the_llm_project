@@ -198,6 +198,11 @@ score-forced:
 compare-grpo:
 	$(PY) src/compare.py --grpo --markdown
 
+# I-4 (seconds): README figures from the result summaries; run `stats.py free` and
+# `make compare-grpo` first so they are current.
+figures:
+	$(PY) src/figures.py
+
 # Stage F on the Mac (seconds): after `make pull` of kaggle_serve_bench's accuracy part.
 # F4: GPTQ forced eval per size; F3: guided forced eval, and the escalation signal's
 # calibration at c80 with and without guided decoding (both vLLM, 3B SFT).

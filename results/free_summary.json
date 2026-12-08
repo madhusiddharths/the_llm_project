@@ -1,6 +1,7 @@
 [
   {
     "label": "qwen05b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
     "catalog": 16,
     "threshold": null,
     "escalation_rate": 0.0,
@@ -31,6 +32,7 @@
   },
   {
     "label": "qwen05b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
     "catalog": 40,
     "threshold": null,
     "escalation_rate": 0.0,
@@ -61,6 +63,7 @@
   },
   {
     "label": "qwen05b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
     "catalog": 80,
     "threshold": null,
     "escalation_rate": 0.0,
@@ -91,6 +94,7 @@
   },
   {
     "label": "qwen15b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
     "catalog": 16,
     "threshold": null,
     "escalation_rate": 0.0,
@@ -121,6 +125,7 @@
   },
   {
     "label": "qwen15b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
     "catalog": 40,
     "threshold": null,
     "escalation_rate": 0.0,
@@ -151,6 +156,7 @@
   },
   {
     "label": "qwen15b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
     "catalog": 80,
     "threshold": null,
     "escalation_rate": 0.0,
@@ -177,6 +183,48 @@
     "pass^4": 0.0067,
     "pass^5": 0.0,
     "tasks_solved_any_seed": 2,
+    "tasks_solved_every_seed": 0
+  },
+  {
+    "label": "qwen3b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+    "catalog": 16,
+    "threshold": null,
+    "escalation_rate": 0.0,
+    "degenerate_episodes": 1,
+    "complete": false,
+    "n_episodes": 263,
+    "successes": 23
+  },
+  {
+    "label": "qwen3b-sft",
+    "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+    "catalog": 80,
+    "threshold": null,
+    "escalation_rate": 0.0,
+    "degenerate_episodes": 1,
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.0267,
+      "ci95_low": 0.0031,
+      "ci95_high": 0.0502,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.05,
+      "1": 0.0,
+      "2": 0.0333,
+      "3": 0.0333,
+      "4": 0.0167
+    },
+    "pass^1": 0.0267,
+    "pass^2": 0.0117,
+    "pass^3": 0.0067,
+    "pass^4": 0.0033,
+    "pass^5": 0.0,
+    "tasks_solved_any_seed": 4,
     "tasks_solved_every_seed": 0
   }
 ]

@@ -1,0 +1,28 @@
+{
+  "source": "results/harvest-baseline-c40.jsonl",
+  "teacher": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "simulator": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+  "catalog": 40,
+  "n_tasks": 60,
+  "n_episodes": 300,
+  "task_success": {
+    "mean": 0.5533,
+    "ci95_low": 0.4713,
+    "ci95_high": 0.6353,
+    "n": 5
+  },
+  "per_seed": {
+    "0": 0.5167,
+    "1": 0.6667,
+    "2": 0.5,
+    "3": 0.5333,
+    "4": 0.55
+  },
+  "pass^1": 0.5533,
+  "pass^2": 0.4233,
+  "pass^3": 0.3467,
+  "pass^4": 0.2933,
+  "pass^5": 0.25,
+  "tasks_solved_any_seed": 47,
+  "tasks_solved_every_seed": 15
+}

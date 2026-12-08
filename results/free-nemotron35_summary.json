@@ -37,9 +37,29 @@
     "threshold": null,
     "escalation_rate": 0.0,
     "degenerate_episodes": 0,
-    "complete": false,
-    "n_episodes": 98,
-    "successes": 1
+    "complete": true,
+    "n_tasks": 60,
+    "n_episodes": 300,
+    "task_success": {
+      "mean": 0.01,
+      "ci95_low": -0.0013,
+      "ci95_high": 0.0214,
+      "n": 5
+    },
+    "per_seed": {
+      "0": 0.0167,
+      "1": 0.0167,
+      "2": 0.0,
+      "3": 0.0167,
+      "4": 0.0
+    },
+    "pass^1": 0.01,
+    "pass^2": 0.005,
+    "pass^3": 0.0017,
+    "pass^4": 0.0,
+    "pass^5": 0.0,
+    "tasks_solved_any_seed": 1,
+    "tasks_solved_every_seed": 0
   },
   {
     "label": "qwen3b-nemotron35-sft",
