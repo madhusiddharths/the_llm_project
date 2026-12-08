@@ -12,7 +12,7 @@ ENV := set -a; [ -f .env ] && . ./.env; set +a;
 SCRIPTS := eval_forced router_node taxonomy
 CONFIG ?= configs/qwen05b.yaml
 
-.PHONY: help setup check lint typecheck test smoke preflight prompt-hash phoenix tracking harvest harvest-plan baseline pull pull-free eval mlx-calibrate free-mlx stage-d-mlx pairs-export pairs-generate pairs forced-mlx score-forced confidence-mlx compare-grpo score-f report-f train-dpo train-grpo serve-bench eval-headline models-list models-pull models-push models-clean clean
+.PHONY: help setup check lint typecheck test smoke preflight prompt-hash phoenix tracking harvest harvest-plan baseline pull pull-free eval mlx-calibrate free-mlx stage-d-mlx pairs-export pairs-generate pairs forced-mlx score-forced confidence-mlx compare-grpo figures score-f report-f train-dpo train-grpo serve-bench eval-headline models-list models-pull models-push models-clean clean
 
 help:
 	@echo "setup        create .venv and install local deps"
@@ -37,6 +37,7 @@ help:
 	@echo "score-forced score pulled vLLM completions: MODEL=qwen15b ADAPTER=qwen15b-sft-f25 [CATALOGS=\"16 40 80\"]"
 	@echo "confidence-mlx router confidence check (log-probs + escalation sweep): MODEL=qwen3b CATALOG=80"
 	@echo "compare-grpo G3-2: every GRPO forced file vs its SFT parent, paired CIs per rate and bucket (seconds)"
+	@echo "figures      README figures from the result summaries (seconds)"
 	@echo "score-f      Stage F accuracy: score the pulled GPTQ and guided completions, F3 calibration (seconds)"
 	@echo "report-f     Stage F report: latency table, cost inputs, F3 calibration plot, GPTQ/guided deltas"
 	@echo "eval-headline Stage I on the Mac: configs/v3/headline.yaml cells (quota); ARGS=--plan shows progress"
@@ -71,9 +72,6 @@ smoke:
 		echo "--- $$s ---"; \
 		$(PY) src/$$s.py --config $(CONFIG) --smoke || exit 1; \
 	done
-	@echo "--- serve_bench (fake backend) ---"
-	$(PY) src/serve_bench.py --config $(CONFIG) --smoke --backend fake --catalog 16 \
-		--prompts data/forced/prompts-c16.jsonl --label smoke --levels 1 2 --per-level 4 --warmup 1 --repeats 2
 	@echo "\nAll smoke paths passed."
 
 preflight:

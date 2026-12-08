@@ -38,6 +38,7 @@ jobs:
       # Kaggle): they need litellm or a GPU, which this job does not install.
       # eval_forced's smoke replays the teacher trajectories, which are
       # gitignored (108 MB), so it runs locally in `make smoke`; its logic is
-      # covered by tests/test_eval_forced.py here.
+      # covered by tests/test_eval_forced.py here. serve_bench's fake-backend
+      # sweep is covered by tests/test_serve_bench.py.
       - name: Smoke paths
         run: make smoke PY=python SCRIPTS="router_node taxonomy"

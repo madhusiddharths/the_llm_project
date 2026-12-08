@@ -22,7 +22,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from src.hashing import hash_obj, short
+from src.hashing import hash_obj
 
 # Applied on load when --smoke is passed. One place, both paths.
 # Target: every script finishes in under two minutes (division-of-labor.md).
@@ -71,22 +71,6 @@ class TeacherConfig(_Frozen):
     requests_per_day: int | None = None
     tokens_per_minute: int | None = None  # None when the provider meters requests only
     avg_tokens_per_call: int  # measured, for quota arithmetic before a launch
-
-    def calls_per_minute(self) -> float:
-        """What the ceilings actually allow: whichever of TPM or RPM binds first.
-
-        Groq taught us this the hard way — a headline 1,000 requests/day meant 48
-        in practice, because the token cap ran out first.
-        """
-        if self.tokens_per_minute is None:
-            return float(self.requests_per_minute)
-        return min(self.tokens_per_minute / self.avg_tokens_per_call, self.requests_per_minute)
-
-    def episodes_per_day(self, steps_per_episode: int = 8) -> float | None:
-        """Episodes the daily request cap permits. None when there is no cap."""
-        if self.requests_per_day is None:
-            return None
-        return self.requests_per_day / steps_per_episode
 
 
 class SplitConfig(_Frozen):
@@ -212,17 +196,6 @@ class GRPOConfig(_Frozen):
     save_every: int = 25  # steps between Hub checkpoints
 
 
-class ServingConfig(_Frozen):
-    """Stage F (plan X6). Schema only: no script reads it. serve_bench.py takes
-    the same settings as CLI flags and records them in each report."""
-
-    vllm_version: str
-    concurrency_levels: list[int]
-    prefix_caching: bool = True
-    guided_decoding: bool = False
-    quantization: Literal["none", "awq", "gptq"] = "none"
-
-
 class AblationConfig(_Frozen):
     """Stage E1 data-scaling ablation (plan X5, resolved 2026-09-22)."""
 
@@ -241,7 +214,7 @@ class AblationConfig(_Frozen):
 
 
 # Dropped from fingerprint() while None, so adding them moved no v1 identity.
-EXTENSION_FIELDS = frozenset({"dpo", "grpo", "serving", "ablation", "sim_tag"})
+EXTENSION_FIELDS = frozenset({"dpo", "grpo", "ablation", "sim_tag"})
 
 
 class PathsConfig(_Frozen):
@@ -282,7 +255,6 @@ class ExperimentConfig(_Frozen):
     sim_tag: str | None = None
     dpo: DPOConfig | None = None
     grpo: GRPOConfig | None = None
-    serving: ServingConfig | None = None
     ablation: AblationConfig | None = None
 
     def fingerprint(self) -> str:
@@ -305,9 +277,6 @@ class ExperimentConfig(_Frozen):
         if self.grpo is not None:
             return "grpo"
         return "sft"
-
-    def short_fingerprint(self) -> str:
-        return short(self.fingerprint())
 
     def teacher_fingerprint(self) -> str:
         """Identity of the harvest, which does not depend on the student.
